@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Насыя — подбор кредита в банках Кыргызстана</title>
+<style>
+:root{
+  --bg:#0b0d1a;--panel:rgba(255,255,255,.05);--panel2:rgba(255,255,255,.08);--line:rgba(255,255,255,.1);
+  --text:#eef0ff;--muted:#9aa0c3;--a1:#7c5cff;--a2:#00d4ff;--ok:#2ee59d;--warn:#ffb547;--bad:#ff5d7a;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:var(--bg);min-height:100vh;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;width:600px;height:600px;border-radius:50%;filter:blur(120px);opacity:.35;z-index:-1;animation:float 18s ease-in-out infinite alternate}
+body::before{background:var(--a1);top:-200px;left:-150px}
+body::after{background:var(--a2);bottom:-250px;right:-150px;animation-delay:-9s}
+@keyframes float{to{transform:translate(120px,80px) scale(1.15)}}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 18px 60px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--a1),var(--a2));display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 8px 30px rgba(124,92,255,.5)}
+h1{margin:0;font-size:clamp(24px,4vw,38px);letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin:4px 0 26px;max-width:680px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:11px 18px;border-radius:999px;cursor:pointer;font-size:15px;font-weight:600;transition:.2s;backdrop-filter:blur(10px)}
+.tab:hover{background:var(--panel2)}
+.tab.on{background:linear-gradient(135deg,var(--a1),var(--a2));border-color:transparent;box-shadow:0 6px 24px rgba(0,212,255,.3)}
+.layout{display:grid;grid-template-columns:380px 1fr;gap:22px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;backdrop-filter:blur(16px)}
+@media(min-width:901px){.form{position:sticky;top:16px}}
+.form h3{margin:0 0 16px;font-size:16px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.f{margin-bottom:16px}
+.f label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:7px}
+.f label b{color:var(--a2);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:var(--line);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));cursor:pointer;box-shadow:0 0 0 4px rgba(124,92,255,.25)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--a2)}
+input[type=number],select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--text);font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hidden{display:none}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+@media(max-width:600px){.summary{grid-template-columns:1fr}}
+.stat{padding:16px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.stat small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.stat div{font-size:26px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.bank{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:18px;margin-bottom:12px;border-radius:20px;background:var(--panel);border:1px solid var(--line);transition:.25s;animation:in .4s ease both}
+.bank:hover{transform:translateY(-2px);background:var(--panel2)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.av{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff}
+.bank h4{margin:0;font-size:17px}
+.bank .prod{color:var(--muted);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.07)}
+.chip.no{background:rgba(255,93,122,.15);color:var(--bad)}
+.chip.ok{background:rgba(46,229,157,.12);color:var(--ok)}
+.right{text-align:right}
+.rate{font-size:24px;font-weight:800}
+.pay{color:var(--muted);font-size:13px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;margin-bottom:6px}
+.b-ok{background:rgba(46,229,157,.15);color:var(--ok)}
+.b-warn{background:rgba(255,181,71,.15);color:var(--warn)}
+.b-bad{background:rgba(255,93,122,.15);color:var(--bad)}
+.bank.bad{opacity:.55}
+.bank a{color:var(--a2);font-size:12px;text-decoration:none}
+@media(max-width:600px){.bank{grid-template-columns:auto 1fr}.right{grid-column:1/-1;text-align:left}}
+.note{color:var(--muted);font-size:12px;margin-top:24px;line-height:1.6}
+.best{border-color:rgba(46,229,157,.5);box-shadow:0 0 0 1px rgba(46,229,157,.3),0 10px 40px rgba(46,229,157,.12)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="logo">Н</div><div><h1><em>Насыя</em></h1><div style="color:var(--muted);font-weight:600">В какой банк вас возьмут</div></div></header>
+  <p class="sub">Укажите свои данные — сайт сверит их с требованиями банков Кыргызстана и покажет, где вам скорее одобрят кредит, по какой ставке и с каким платежом.</p>
+
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-t="consumer">💳 Потребкредит</button>
+    <button class="tab" data-t="mortgage">🏠 Ипотека</button>
+    <button class="tab" data-t="auto">🚗 Автокредит</button>
+    <button class="tab" data-t="business">💼 Бизнес</button>
+  </div>
+
+  <div class="layout">
+    <div class="card form">
+      <h3>Ваши условия</h3>
+      <div class="f"><label id="l-amount">Сумма кредита <b id="v-amount"></b></label><input type="range" id="amount" min="50000" max="10000000" step="50000" value="500000"></div>
+      <div class="f"><label>Срок <b id="v-term"></b></label><input type="range" id="term" min="3" max="240" step="3" value="36"></div>
+      <div class="f only-ma hidden"><label>Первоначальный взнос <b id="v-down"></b></label><input type="range" id="down" min="0" max="70" value="20"></div>
+      <div class="f"><label>Возраст <b id="v-age"></b></label><input type="range" id="age" min="16" max="75" value="30"></div>
+      <div class="two f">
+        <div><label>Доход в мес, сом</label><input type="number" id="income" value="60000" min="0" step="1000"></div>
+        <div><label>Текущие платежи</label><input type="number" id="debt" value="0" min="0" step="1000"></div>
+      </div>
+      <div class="f"><label>Стаж на текущей работе <b id="v-work"></b></label><input type="range" id="work" min="0" max="60" value="12"></div>
+      <div class="f only-b hidden"><label>Бизнесу (с регистрации) <b id="v-biz"></b></label><input type="range" id="biz" min="0" max="60" value="12"></div>
+      <div class="two f">
+        <div><label>Кредитная история</label>
+          <select id="hist"><option value="good">Хорошая</option><option value="none">Нет истории</option><option value="late">Были просрочки</option><option value="bad">Текущая просрочка</option></select></div>
+        <div><label>Пол</label><select id="sex"><option value="m">Мужской</option><option value="f">Женский</option></select></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="summary">
+        <div class="stat"><small>Подходят</small><div id="s-ok">0</div></div>
+        <div class="stat"><small>Лучшая ставка</small><div id="s-rate">—</div></div>
+        <div class="stat"><small>Платёж от</small><div id="s-pay">—</div></div>
+      </div>
+      <div id="list"></div>
+      <p class="note">⚠️ Ставки — минимальные «от», взяты с сайтов банков и агрегаторов (banks.kg, finrank.kg, banktar.com) на 2026 год. Реальная ставка зависит от залога, страховки и вашего профиля. Решение принимает только банк — перед подачей заявки проверьте условия на официальном сайте. Сайт не собирает данные: всё считается в вашем браузере.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// null = банк не указал / не нашли — сайт пишет «уточняйте»
+const BANKS = {
+ consumer:[
+  {bank:'Демир Банк',c:'#e11d48',prod:'Стандартный потребительский',rate:19,min:null,max:null,tMin:6,tMax:36,ageMin:null,ageMax:null,url:'https://banks.kg/bank/demir-bank/credits/226'},
+  {bank:'Оптима Банк',c:'#dc2626',prod:'Потребительский',rate:21,min:300001,max:null,tMin:null,tMax:60,ageMin:null,ageMax:null,url:'https://banks.kg/bank/optima-bank/credits/3'},
+  {bank:'KICB',c:'#2563eb',prod:'Без залога',rate:22,min:null,max:null,tMin:null,tMax:null,ageMin:null,ageMax:null,url:'https://banktar.com/kratkosrochnye-zaymy'},
+  {bank:'Бакай Банк',c:'#0891b2',prod:'Онлайн-кредит',rate:22,min:null,max:null,tMin:null,tMax:null,ageMin:null,ageMax:null,url:'https://banktar.com/kratkosrochnye-zaymy'},
+  {bank:'MBANK',c:'#16a34a',prod:'Беззалоговый потребительский',rate:25,min:null,max:500000,tMin:null,tMax:60,ageMin:null,ageMax:null,url:'https://banks.kg/bank/mbank/credits/546'},
+ ],
+ mortgage:[
+  {bank:'Айыл Банк',c:'#15803d',prod:'Гос-Ипотека (льготная)',rate:4,down:10,tMax:null,ageMin:18,ageMax:65,url:'https://banks.kg/bank/ab/credits/271',note:'Гос. программа, есть ограничения по участникам'},
+  {bank:'Айыл Банк',c:'#15803d',prod:'Доступная ипотека',rate:8,down:20,tMax:null,ageMin:18,ageMax:65,url:'https://banks.kg/bank/ab/credits/271'},
+  {bank:'KICB',c:'#2563eb',prod:'Ипотека в сомах',rate:18,down:30,tMax:120,ageMin:18,ageMax:65,url:'https://banks.kg/bank/kikb/credits/154',note:'Взнос можно снизить при доп. залоге'},
+  {bank:'O!Bank',c:'#db2777',prod:'Ипотека',rate:21,down:20,tMax:180,ageMin:21,ageMax:65,url:'https://banks.kg/bank/obank/credits/119'},
+ ],
+ auto:[
+  {bank:'O!Bank',c:'#db2777',prod:'Автокредит',rate:20,down:20,min:85000,max:8500000,tMin:3,tMax:48,ageMin:21,ageMax:65,work:6,url:'https://banks.kg/bank/obank/credits/794'},
+  {bank:'MBANK',c:'#16a34a',prod:'Автокредит',rate:23,down:20,min:250000,max:5000000,tMax:60,ageMin:18,ageMax:65,url:'https://banks.kg/bank/mbank/credits/40',note:'17–19% при страховании залога'},
+  {bank:'Банк Азии',c:'#7c3aed',prod:'Автокредит',rate:23,down:30,min:100000,max:2000000,tMax:60,ageMin:21,ageMax:65,url:'https://banks.kg/bank/bank-azii/credits/90'},
+ ],
+ business:[
+  {bank:'Айыл Банк',c:'#15803d',prod:'Бизнес / Өндүрүш кредит',rate:16,min:500001,max:null,tMax:null,url:'https://banks.kg/bank/ab/credits/626'},
+  {bank:'Керемет Банк',c:'#ea580c',prod:'Деловой рост',rate:18.5,min:10000,max:70000000,tMax:36,biz:12,url:'https://finrank.kg/banki/oao-keremet-bank/kredity-dlya-biznesa-oao-keremet-bank/'},
+  {bank:'Айыл Банк',c:'#15803d',prod:'Айым кредит (для женщин)',rate:19,min:null,max:null,tMax:null,female:true,url:'https://www.tazabek.kg/news:2374183'},
+ ],
+};
+
+let type='consumer';
+const $=id=>document.getElementById(id);
+const som=n=>Math.round(n).toLocaleString('ru-RU')+' с';
+const short=n=>n>=1e6?(n/1e6).toFixed(n%1e6?1:0).replace('.',',')+' млн':Math.round(n/1000)+' тыс';
+const yrs=m=>m<12?m+' мес':(m%12?(m/12).toFixed(1).replace('.',','):m/12)+' г.';
+const annuity=(P,r,n)=>{const i=r/1200;return i?P*i/(1-Math.pow(1+i,-n)):P/n};
+const ini=s=>s.replace(/[^A-Za-zА-Яа-яЁё!]/g,' ').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+
+function check(b,u){
+  const no=[],ok=[],warn=[];
+  const loan=u.loan;
+  if(b.min!=null&&loan<b.min) no.push('сумма от '+short(b.min));
+  if(b.max!=null&&loan>b.max) no.push('сумма до '+short(b.max));
+  if(b.tMax!=null&&u.term>b.tMax) no.push('срок до '+yrs(b.tMax));
+  if(b.tMin!=null&&u.term<b.tMin) no.push('срок от '+b.tMin+' мес');
+  if(b.ageMin!=null&&u.age<b.ageMin) no.push('возраст от '+b.ageMin);
+  if(b.ageMax!=null&&u.age+u.term/12>b.ageMax) no.push('к концу срока до '+b.ageMax+' лет');
+  if(u.age<18) no.push('нужно 18+');
+  if(b.down!=null&&u.down<b.down) no.push('взнос от '+b.down+'%');
+  if(b.work!=null&&u.work<b.work) no.push('стаж от '+b.work+' мес');
+  if(b.biz!=null&&u.biz<b.biz) no.push('бизнесу от '+b.biz+' мес');
+  if(b.female&&u.sex!=='f') no.push('только для женщин');
+  if(u.hist==='bad') no.push('текущая просрочка');
+  const pay=annuity(loan,b.rate,u.term);
+  const dti=u.income>0?(pay+u.debt)/u.income:9;
+  if(dti>.6) no.push('платёж '+Math.round(dti*100)+'% дохода');
+  else if(dti>.45) warn.push('высокая нагрузка '+Math.round(dti*100)+'%');
+  else ok.push('нагрузка '+Math.round(dti*100)+'%');
+  if(u.hist==='late') warn.push('просрочки в истории');
+  if(u.hist==='none') warn.push('нет кредитной истории');
+  if(type!=='business'&&u.work<3) warn.push('маленький стаж');
+  const unknown=['min','max','tMax','ageMin'].filter(k=>k in b&&b[k]==null).length;
+  if(unknown>=2) warn.push('часть требований уточняйте в банке');
+  return {no,ok,warn,pay,dti};
+}
+
+function render(){
+  const u={amount:+$('amount').value,term:+$('term').value,down:+$('down').value,age:+$('age').value,
+    income:+$('income').value||0,debt:+$('debt').value||0,work:+$('work').value,biz:+$('biz').value,hist:$('hist').value,sex:$('sex').value};
+  const ma=type==='mortgage'||type==='auto';
+  u.loan=ma?u.amount*(1-u.down/100):u.amount;
+  $('l-amount').firstChild.textContent=ma?'Стоимость покупки ':'Сумма кредита ';
+  $('v-amount').textContent=short(u.amount)+' с';
+  $('v-term').textContent=yrs(u.term);
+  $('v-down').textContent=u.down+'% · кредит '+short(u.loan);
+  $('v-age').textContent=u.age+' лет';
+  $('v-work').textContent=yrs(u.work);
+  $('v-biz').textContent=yrs(u.biz);
+  document.querySelectorAll('.only-ma').forEach(e=>e.classList.toggle('hidden',!ma));
+  document.querySelectorAll('.only-b').forEach(e=>e.classList.toggle('hidden',type!=='business'));
+
+  const res=BANKS[type].map(b=>({b,...check(b,u)}))
+    .sort((x,y)=>(x.no.length>0)-(y.no.length>0)||x.warn.length-y.warn.length||x.b.rate-y.b.rate);
+  const good=res.filter(r=>!r.no.length);
+  $('s-ok').textContent=good.length+' из '+res.length;
+  $('s-rate').textContent=good.length?Math.min(...good.map(r=>r.b.rate))+'%':'—';
+  $('s-pay').textContent=good.length?short(Math.min(...good.map(r=>r.pay)))+' с':'—';
+
+  $('list').innerHTML=res.map((r,i)=>{
+    const st=r.no.length?['b-bad','Не подходит']:r.warn.length?['b-warn','Возможно']:['b-ok','Высокий шанс'];
+    const chips=[...r.no.map(t=>`<span class="chip no">✕ ${t}</span>`),...r.warn.map(t=>`<span class="chip">⚠ ${t}</span>`),...r.ok.map(t=>`<span class="chip ok">✓ ${t}</span>`)];
+    if(r.b.note) chips.push(`<span class="chip">ℹ ${r.b.note}</span>`);
+    return `<div class="bank ${r.no.length?'bad':''} ${i===0&&!r.no.length?'best':''}" style="animation-delay:${i*50}ms">
+      <div class="av" style="background:${r.b.c}">${ini(r.b.bank)}</div>
+      <div><h4>${r.b.bank}</h4><div class="prod">${r.b.prod} · <a href="${r.b.url}" target="_blank" rel="noopener">условия ↗</a></div><div class="chips">${chips.join('')}</div></div>
+      <div class="right"><span class="badge ${st[0]}">${st[1]}</span><div class="rate">от ${String(r.b.rate).replace('.',',')}%</div><div class="pay">${som(r.pay)}/мес</div></div>
+    </div>`}).join('');
+}
+
+const RANGES={consumer:[50000,3000000,500000,3,60,36],mortgage:[500000,15000000,4000000,12,240,120],auto:[300000,10000000,1500000,6,60,36],business:[100000,20000000,1000000,3,60,24]};
+function setType(t){
+  type=t;const r=RANGES[t];
+  Object.assign($('amount'),{min:r[0],max:r[1],value:r[2]});
+  Object.assign($('term'),{min:r[3],max:r[4],value:r[5]});
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  render();
+}
+$('tabs').onclick=e=>{if(e.target.dataset.t)setType(e.target.dataset.t)};
+document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',render));
+setType('consumer');
+</script>
+</body>
+</html>
