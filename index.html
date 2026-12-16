@@ -6,66 +6,66 @@
 <title>Насыя — подбор кредита в банках Кыргызстана</title>
 <style>
 :root{
-  --bg:#0b0d1a;--panel:rgba(255,255,255,.05);--panel2:rgba(255,255,255,.08);--line:rgba(255,255,255,.1);
-  --text:#eef0ff;--muted:#9aa0c3;--a1:#7c5cff;--a2:#00d4ff;--ok:#2ee59d;--warn:#ffb547;--bad:#ff5d7a;
+  --bg:#050505;--panel:#111;--panel2:#1a1a1a;--line:#2b2b2b;
+  --text:#f2f2f2;--muted:#8a8a8a;--a1:#ff1f1f;--a2:#ff6a00;--ok:#c6ff00;--warn:#ffb000;--bad:#ff1f1f;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:var(--bg);min-height:100vh;overflow-x:hidden}
-body::before,body::after{content:"";position:fixed;width:600px;height:600px;border-radius:50%;filter:blur(120px);opacity:.35;z-index:-1;animation:float 18s ease-in-out infinite alternate}
+body::before,body::after{content:"";position:fixed;width:600px;height:600px;border-radius:50%;filter:blur(120px);opacity:.18;z-index:-1;animation:float 18s ease-in-out infinite alternate}
 body::before{background:var(--a1);top:-200px;left:-150px}
 body::after{background:var(--a2);bottom:-250px;right:-150px;animation-delay:-9s}
 @keyframes float{to{transform:translate(120px,80px) scale(1.15)}}
 .wrap{max-width:1180px;margin:0 auto;padding:32px 18px 60px}
 header{display:flex;align-items:center;gap:14px;margin-bottom:8px}
-.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--a1),var(--a2));display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 8px 30px rgba(124,92,255,.5)}
-h1{margin:0;font-size:clamp(24px,4vw,38px);letter-spacing:-.02em}
+.logo{width:46px;height:46px;border-radius:4px;background:linear-gradient(135deg,var(--a1),var(--a2));display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 8px 30px rgba(255,31,31,.5)}
+h1{margin:0;font-size:clamp(30px,5vw,52px);letter-spacing:-.03em;text-transform:uppercase;font-weight:900}
 h1 em{font-style:normal;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--muted);margin:4px 0 26px;max-width:680px}
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
-.tab{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:11px 18px;border-radius:999px;cursor:pointer;font-size:15px;font-weight:600;transition:.2s;backdrop-filter:blur(10px)}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:11px 18px;border-radius:2px;cursor:pointer;font-size:15px;font-weight:600;transition:.2s;backdrop-filter:blur(10px)}
 .tab:hover{background:var(--panel2)}
-.tab.on{background:linear-gradient(135deg,var(--a1),var(--a2));border-color:transparent;box-shadow:0 6px 24px rgba(0,212,255,.3)}
+.tab.on{background:linear-gradient(135deg,var(--a1),var(--a2));border-color:transparent;box-shadow:0 6px 24px rgba(255,60,0,.35)}
 .layout{display:grid;grid-template-columns:380px 1fr;gap:22px;align-items:start}
 @media(max-width:900px){.layout{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;backdrop-filter:blur(16px)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:22px;backdrop-filter:blur(16px)}
 @media(min-width:901px){.form{position:sticky;top:16px}}
 .form h3{margin:0 0 16px;font-size:16px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
 .f{margin-bottom:16px}
 .f label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:7px}
 .f label b{color:var(--a2);font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:var(--line);outline:none}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));cursor:pointer;box-shadow:0 0 0 4px rgba(124,92,255,.25)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));cursor:pointer;box-shadow:0 0 0 4px rgba(255,31,31,.3)}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--a2)}
 input[type=number],select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--text);font-size:15px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hidden{display:none}
 .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
 @media(max-width:600px){.summary{grid-template-columns:1fr}}
-.stat{padding:16px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.stat{padding:16px;border-radius:4px;background:var(--panel);border:1px solid var(--line)}
 .stat small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
 .stat div{font-size:26px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
-.bank{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:18px;margin-bottom:12px;border-radius:20px;background:var(--panel);border:1px solid var(--line);transition:.25s;animation:in .4s ease both}
+.bank{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:18px;margin-bottom:12px;border-radius:4px;background:var(--panel);border:1px solid var(--line);transition:.25s;animation:in .4s ease both}
 .bank:hover{transform:translateY(-2px);background:var(--panel2)}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
-.av{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff}
+.av{width:48px;height:48px;border-radius:4px;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff}
 .bank h4{margin:0;font-size:17px}
 .bank .prod{color:var(--muted);font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{font-size:12px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.07)}
-.chip.no{background:rgba(255,93,122,.15);color:var(--bad)}
-.chip.ok{background:rgba(46,229,157,.12);color:var(--ok)}
+.chip{font-size:12px;padding:4px 9px;border-radius:2px;background:rgba(255,255,255,.07)}
+.chip.no{background:rgba(255,31,31,.15);color:var(--bad)}
+.chip.ok{background:rgba(198,255,0,.12);color:var(--ok)}
 .right{text-align:right}
 .rate{font-size:24px;font-weight:800}
 .pay{color:var(--muted);font-size:13px}
-.badge{display:inline-block;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;margin-bottom:6px}
-.b-ok{background:rgba(46,229,157,.15);color:var(--ok)}
-.b-warn{background:rgba(255,181,71,.15);color:var(--warn)}
-.b-bad{background:rgba(255,93,122,.15);color:var(--bad)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:5px 11px;border-radius:2px;margin-bottom:6px}
+.b-ok{background:rgba(198,255,0,.15);color:var(--ok)}
+.b-warn{background:rgba(255,176,0,.15);color:var(--warn)}
+.b-bad{background:rgba(255,31,31,.15);color:var(--bad)}
 .bank.bad{opacity:.55}
 .bank a{color:var(--a2);font-size:12px;text-decoration:none}
 @media(max-width:600px){.bank{grid-template-columns:auto 1fr}.right{grid-column:1/-1;text-align:left}}
 .note{color:var(--muted);font-size:12px;margin-top:24px;line-height:1.6}
-.best{border-color:rgba(46,229,157,.5);box-shadow:0 0 0 1px rgba(46,229,157,.3),0 10px 40px rgba(46,229,157,.12)}
+.best{border-color:rgba(198,255,0,.5);box-shadow:0 0 0 1px rgba(198,255,0,.3),0 10px 40px rgba(198,255,0,.12)}
 </style>
 </head>
 <body>
