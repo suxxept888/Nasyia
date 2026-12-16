@@ -66,6 +66,37 @@ input[type=number],select{width:100%;padding:10px 12px;border-radius:12px;border
 @media(max-width:600px){.bank{grid-template-columns:auto 1fr}.right{grid-column:1/-1;text-align:left}}
 .note{color:var(--muted);font-size:12px;margin-top:24px;line-height:1.6}
 .best{border-color:rgba(198,255,0,.5);box-shadow:0 0 0 1px rgba(198,255,0,.3),0 10px 40px rgba(198,255,0,.12)}
+.bank{cursor:pointer}
+.more{display:inline-block;margin-top:8px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--a1)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:flex-start;justify-content:center;padding:30px 12px;overflow-y:auto;z-index:50}
+.ov.open{display:flex}
+.modal{background:#0d0d0d;border:1px solid var(--line);border-top:4px solid var(--a1);width:100%;max-width:760px;padding:26px;border-radius:4px;animation:in .25s ease both;position:relative}
+.x{position:absolute;top:14px;right:14px;background:none;border:1px solid var(--line);color:var(--text);width:36px;height:36px;font-size:18px;cursor:pointer;border-radius:2px}
+.x:hover{border-color:var(--a1);color:var(--a1)}
+.m-head{display:flex;gap:14px;align-items:center;margin-bottom:18px;padding-right:40px}
+.m-head h2{margin:0;font-size:26px;text-transform:uppercase;font-weight:900}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+@media(max-width:600px){.nums{grid-template-columns:1fr 1fr}}
+.num{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:2px}
+.num small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.num b{font-size:20px;font-variant-numeric:tabular-nums}
+.num.red b{color:var(--a1)}
+.modal h3{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:22px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.trap{display:grid;grid-template-columns:28px 1fr;gap:6px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.5}
+.trap .i{font-size:16px}
+.trap b{display:block}
+.trap span{color:var(--muted)}
+.trap.hot b{color:var(--a1)}
+.kv{display:grid;grid-template-columns:1fr auto;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+.kv span:last-child{font-weight:700;text-align:right}
+.kv .q{color:var(--warn);font-weight:600}
+table.sch{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+table.sch th,table.sch td{padding:6px 4px;text-align:right;border-bottom:1px solid var(--line)}
+table.sch th{color:var(--muted);font-weight:600}
+table.sch td:first-child,table.sch th:first-child{text-align:left}
+details summary{cursor:pointer;color:var(--a2);font-weight:700;font-size:14px;margin:6px 0}
+.go{display:block;text-align:center;margin-top:22px;padding:14px;background:var(--a1);color:#000;font-weight:900;text-transform:uppercase;text-decoration:none;letter-spacing:.06em;border-radius:2px}
+.disc{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -112,31 +143,33 @@ input[type=number],select{width:100%;padding:10px 12px;border-radius:12px;border
   </div>
 </div>
 
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+
 <script>
 // null = банк не указал / не нашли — сайт пишет «уточняйте»
 const BANKS = {
  consumer:[
-  {bank:'Демир Банк',c:'#e11d48',prod:'Стандартный потребительский',rate:19,min:null,max:null,tMin:6,tMax:36,ageMin:null,ageMax:null,url:'https://banks.kg/bank/demir-bank/credits/226'},
-  {bank:'Оптима Банк',c:'#dc2626',prod:'Потребительский',rate:21,min:300001,max:null,tMin:null,tMax:60,ageMin:null,ageMax:null,url:'https://banks.kg/bank/optima-bank/credits/3'},
-  {bank:'KICB',c:'#2563eb',prod:'Без залога',rate:22,min:null,max:null,tMin:null,tMax:null,ageMin:null,ageMax:null,url:'https://banktar.com/kratkosrochnye-zaymy'},
-  {bank:'Бакай Банк',c:'#0891b2',prod:'Онлайн-кредит',rate:22,min:null,max:null,tMin:null,tMax:null,ageMin:null,ageMax:null,url:'https://banktar.com/kratkosrochnye-zaymy'},
-  {bank:'MBANK',c:'#16a34a',prod:'Беззалоговый потребительский',rate:25,min:null,max:500000,tMin:null,tMax:60,ageMin:null,ageMax:null,url:'https://banks.kg/bank/mbank/credits/546'},
+  {bank:'Демир Банк',c:'#e11d48',prod:'Стандартный потребительский',rate:19,eff:'от 19,6%',min:null,max:null,tMin:6,tMax:36,ageMin:null,ageMax:null,url:'https://banks.kg/bank/demir-bank/credits/226',traps:[['Условия зависят от зарплатного проекта','Ставка и сумма для клиентов с зарплатой в Демир и без неё могут отличаться.']]},
+  {bank:'Оптима Банк',c:'#dc2626',prod:'Потребительский',rate:21,eff:'24,72%',min:300001,max:null,tMin:null,tMax:60,ageMin:null,ageMax:null,url:'https://banks.kg/bank/optima-bank/credits/3',traps:[['Реальная ставка выше на 3,7 п.п.','Номинал 21%, а эффективная — 24,72%: разница — это комиссии и страховки.',1],['Минимальная сумма не ясна','На сайте банка — от 500 000 с, на агрегаторе — от 300 001 с. Уточните перед подачей.']]},
+  {bank:'KICB',c:'#2563eb',prod:'Без залога',rate:22,min:null,max:null,tMin:null,tMax:null,ageMin:null,ageMax:null,url:'https://banktar.com/kratkosrochnye-zaymy',traps:[['Данные только с агрегатора','На официальной странице условия не нашли — ставку, сумму и срок проверьте в банке.',1]]},
+  {bank:'Бакай Банк',c:'#0891b2',prod:'Онлайн-кредит',rate:22,min:null,max:null,tMin:null,tMax:null,ageMin:null,ageMax:null,url:'https://banktar.com/kratkosrochnye-zaymy',traps:[['Данные только с агрегатора','На официальной странице условия не нашли — ставку, сумму и срок проверьте в банке.',1],['Онлайн-оформление','Договор подписывается в приложении — его легко пролистать. Сохраните PDF и прочитайте до подписи.']]},
+  {bank:'MBANK',c:'#16a34a',prod:'Беззалоговый потребительский',rate:25,eff:'27,8–28,4%',min:null,max:500000,tMin:null,tMax:60,ageMin:null,ageMax:null,url:'https://banks.kg/bank/mbank/credits/546',traps:[['Реальная ставка до 28,4%','Номинал 25%, эффективная — 27,8–28,4%.',1],['Есть продукт дешевле','У MBANK есть онлайн-кредит от 22% — сравните, прежде чем брать беззалоговый.']]},
  ],
  mortgage:[
-  {bank:'Айыл Банк',c:'#15803d',prod:'Гос-Ипотека (льготная)',rate:4,down:10,tMax:null,ageMin:18,ageMax:65,url:'https://banks.kg/bank/ab/credits/271',note:'Гос. программа, есть ограничения по участникам'},
-  {bank:'Айыл Банк',c:'#15803d',prod:'Доступная ипотека',rate:8,down:20,tMax:null,ageMin:18,ageMax:65,url:'https://banks.kg/bank/ab/credits/271'},
-  {bank:'KICB',c:'#2563eb',prod:'Ипотека в сомах',rate:18,down:30,tMax:120,ageMin:18,ageMax:65,url:'https://banks.kg/bank/kikb/credits/154',note:'Взнос можно снизить при доп. залоге'},
-  {bank:'O!Bank',c:'#db2777',prod:'Ипотека',rate:21,down:20,tMax:180,ageMin:21,ageMax:65,url:'https://banks.kg/bank/obank/credits/119'},
+  {bank:'Айыл Банк',c:'#15803d',prod:'Гос-Ипотека (льготная)',rate:4,down:10,tMax:null,ageMin:18,ageMax:65,url:'https://banks.kg/bank/ab/credits/271',note:'Гос. программа, есть ограничения по участникам',traps:[['Подходят не все','Льготная ставка — по госпрограмме, у неё свои требования к участникам. Проверьте, попадаете ли вы.',1],['Нужен залог','Квартира остаётся в залоге у банка до полного погашения.']]},
+  {bank:'Айыл Банк',c:'#15803d',prod:'Доступная ипотека',rate:8,down:20,tMax:null,ageMin:18,ageMax:65,url:'https://banks.kg/bank/ab/credits/271',traps:[['Нужен залог','Квартира остаётся в залоге у банка до полного погашения.']]},
+  {bank:'KICB',c:'#2563eb',prod:'Ипотека в сомах',rate:18,down:30,tMax:120,ageMin:18,ageMax:65,url:'https://banks.kg/bank/kikb/credits/154',note:'Взнос можно снизить при доп. залоге',traps:[['Валютная ловушка','В долларах ставка от 12%, в евро от 10% — дешевле на бумаге, но доход в сомах. Если сом упадёт, платёж вырастет.',1],['«Взнос 0%» — не бесплатно','Взнос можно снизить до 0%, но только под дополнительный залог (ещё одна недвижимость).']]},
+  {bank:'O!Bank',c:'#db2777',prod:'Ипотека',rate:21,down:20,tMax:180,ageMin:21,ageMax:65,url:'https://banks.kg/bank/obank/credits/119',traps:[['Возраст от 21','Моложе 21 года не дадут.'],['Взнос 15% — только по зарплатному проекту','Остальным — от 20%.']]},
  ],
  auto:[
-  {bank:'O!Bank',c:'#db2777',prod:'Автокредит',rate:20,down:20,min:85000,max:8500000,tMin:3,tMax:48,ageMin:21,ageMax:65,work:6,url:'https://banks.kg/bank/obank/credits/794'},
-  {bank:'MBANK',c:'#16a34a',prod:'Автокредит',rate:23,down:20,min:250000,max:5000000,tMax:60,ageMin:18,ageMax:65,url:'https://banks.kg/bank/mbank/credits/40',note:'17–19% при страховании залога'},
-  {bank:'Банк Азии',c:'#7c3aed',prod:'Автокредит',rate:23,down:30,min:100000,max:2000000,tMax:60,ageMin:21,ageMax:65,url:'https://banks.kg/bank/bank-azii/credits/90'},
+  {bank:'O!Bank',c:'#db2777',prod:'Автокредит',rate:20,down:20,min:85000,max:8500000,tMin:3,tMax:48,ageMin:21,ageMax:65,work:6,url:'https://banks.kg/bank/obank/credits/794',traps:[['Нужен стаж от 6 месяцев','Общий опыт работы — меньше не примут.'],['Рассрочка 0% — только на отдельные марки','Акции 0% бывают на конкретные авто (например, Jetour) — на остальные действует обычная ставка.']]},
+  {bank:'MBANK',c:'#16a34a',prod:'Автокредит',rate:23,eff:'от 34,06%',down:20,min:250000,max:5000000,tMax:60,ageMin:18,ageMax:65,url:'https://banks.kg/bank/mbank/credits/40',note:'17–19% при страховании залога',traps:[['Реальная ставка — от 34%!','Номинал 23%, а эффективная — от 34,06%. Переплата намного больше, чем кажется по рекламе.',1],['Низкая ставка — только со страховкой','17–19% дают при страховании залога, страховка платится отдельно каждый год.',1]]},
+  {bank:'Банк Азии',c:'#7c3aed',prod:'Автокредит',rate:23,down:30,min:100000,max:2000000,tMax:60,ageMin:21,ageMax:65,url:'https://banks.kg/bank/bank-azii/credits/90',traps:[['Большой взнос — 30%','Выше, чем у O!Bank и MBANK (20%).'],['Лимит 2 млн с','Дорогую машину в кредит здесь не взять.']]},
  ],
  business:[
-  {bank:'Айыл Банк',c:'#15803d',prod:'Бизнес / Өндүрүш кредит',rate:16,min:500001,max:null,tMax:null,url:'https://banks.kg/bank/ab/credits/626'},
-  {bank:'Керемет Банк',c:'#ea580c',prod:'Деловой рост',rate:18.5,min:10000,max:70000000,tMax:36,biz:12,url:'https://finrank.kg/banki/oao-keremet-bank/kredity-dlya-biznesa-oao-keremet-bank/'},
-  {bank:'Айыл Банк',c:'#15803d',prod:'Айым кредит (для женщин)',rate:19,min:null,max:null,tMax:null,female:true,url:'https://www.tazabek.kg/news:2374183'},
+  {bank:'Айыл Банк',c:'#15803d',prod:'Бизнес / Өндүрүш кредит',rate:16,eff:'от 18,10%',min:500001,max:null,tMax:null,url:'https://banks.kg/bank/ab/credits/626',traps:[['Эффективная ставка выше','Номинал 16%, ЭПС — от 18,10%.'],['Ставки меняются','Банк обновлял ставки с 1 декабря — проверьте актуальные перед подачей.']]},
+  {bank:'Керемет Банк',c:'#ea580c',prod:'Деловой рост',rate:18.5,min:10000,max:70000000,tMax:36,biz:12,url:'https://finrank.kg/banki/oao-keremet-bank/kredity-dlya-biznesa-oao-keremet-bank/',traps:[['Бизнесу нужно от 12 месяцев','И желательна история по бизнес-кредитам.',1],['Срок в источниках разный','Где-то до 36 мес, где-то до 60 — уточните.'],['«Кредит от 0%» — осторожно','На агрегаторе есть программа «от 0%» — для обычного кредита это нереально, проверьте условия лично.']]},
+  {bank:'Айыл Банк',c:'#15803d',prod:'Айым кредит (для женщин)',rate:19,eff:'от 21,90%',min:null,max:null,tMax:null,female:true,url:'https://www.tazabek.kg/news:2374183',traps:[['Только для женщин-предпринимателей','Бизнес должен быть оформлен на женщину.'],['Эффективная ставка — от 21,9%','Номинал 19%.']]},
  ],
 };
 
@@ -145,6 +178,7 @@ const $=id=>document.getElementById(id);
 const som=n=>Math.round(n).toLocaleString('ru-RU')+' с';
 const short=n=>n>=1e6?(n/1e6).toFixed(n%1e6?1:0).replace('.',',')+' млн':Math.round(n/1000)+' тыс';
 const yrs=m=>m<12?m+' мес':(m%12?(m/12).toFixed(1).replace('.',','):m/12)+' г.';
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m==1&&h!=11?a:(m>=2&&m<=4&&(h<10||h>=20)?b:c)};
 const annuity=(P,r,n)=>{const i=r/1200;return i?P*i/(1-Math.pow(1+i,-n)):P/n};
 const ini=s=>s.replace(/[^A-Za-zА-Яа-яЁё!]/g,' ').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
 
@@ -198,16 +232,98 @@ function render(){
   $('s-rate').textContent=good.length?Math.min(...good.map(r=>r.b.rate))+'%':'—';
   $('s-pay').textContent=good.length?short(Math.min(...good.map(r=>r.pay)))+' с':'—';
 
+  LAST=res; LASTU=u;
   $('list').innerHTML=res.map((r,i)=>{
     const st=r.no.length?['b-bad','Не подходит']:r.warn.length?['b-warn','Возможно']:['b-ok','Высокий шанс'];
     const chips=[...r.no.map(t=>`<span class="chip no">✕ ${t}</span>`),...r.warn.map(t=>`<span class="chip">⚠ ${t}</span>`),...r.ok.map(t=>`<span class="chip ok">✓ ${t}</span>`)];
     if(r.b.note) chips.push(`<span class="chip">ℹ ${r.b.note}</span>`);
-    return `<div class="bank ${r.no.length?'bad':''} ${i===0&&!r.no.length?'best':''}" style="animation-delay:${i*50}ms">
+    if(r.b.traps) chips.push(`<span class="chip no">🚩 ${r.b.traps.length} ${plural(r.b.traps.length,'подводный камень','подводных камня','подводных камней')}</span>`);
+    return `<div class="bank ${r.no.length?'bad':''} ${i===0&&!r.no.length?'best':''}" data-i="${i}" style="animation-delay:${i*50}ms">
       <div class="av" style="background:${r.b.c}">${ini(r.b.bank)}</div>
-      <div><h4>${r.b.bank}</h4><div class="prod">${r.b.prod} · <a href="${r.b.url}" target="_blank" rel="noopener">условия ↗</a></div><div class="chips">${chips.join('')}</div></div>
+      <div><h4>${r.b.bank}</h4><div class="prod">${r.b.prod} · <a href="${r.b.url}" target="_blank" rel="noopener">условия ↗</a></div><div class="chips">${chips.join('')}</div><span class="more">Подробнее о договоре →</span></div>
       <div class="right"><span class="badge ${st[0]}">${st[1]}</span><div class="rate">от ${String(r.b.rate).replace('.',',')}%</div><div class="pay">${som(r.pay)}/мес</div></div>
     </div>`}).join('');
 }
+
+// Общие пункты договора — встречаются часто, но у конкретного банка их может не быть. Поэтому — «проверьте».
+const CHECK={
+ all:[
+  ['📈','Номинальная ставка ≠ реальная','Смотрите ЭПС (эффективную процентную ставку) — она включает комиссии и страховки. Попросите банк назвать её письменно.'],
+  ['💸','Комиссии','За выдачу, за обслуживание счёта, за снятие наличных. Найдите в договоре слово «комиссия» и сложите всё.'],
+  ['🛡','Страховка «добровольно-обязательная»','Часто без страховки жизни ставка выше. Спросите, сколько будет ставка без неё, и можно ли выбрать свою страховую.'],
+  ['⏰','Штрафы и пеня за просрочку','Сколько в день и с какой суммы — с платежа или со всего долга. Просрочка также портит кредитную историю.'],
+  ['🔓','Досрочное погашение','Есть ли комиссия или запрет в первые месяцы, и что уменьшается — срок или платёж.'],
+  ['🔄','Может ли банк менять ставку','Ищите «плавающая ставка» или «в одностороннем порядке». Фиксированная ставка безопаснее.'],
+  ['👥','Поручители и созаёмщики','Если поручитель есть — он платит за вас, если вы не платите. Не соглашайтесь быть поручителем «просто так».'],
+ ],
+ mortgage:[
+  ['🏠','Расходы сверх кредита','Оценка квартиры, нотариус, регистрация залога — обычно за ваш счёт.'],
+  ['🔥','Страховка квартиры каждый год','Её нужно продлевать весь срок — это дополнительные расходы каждый год.'],
+ ],
+ auto:[
+  ['🚗','КАСКО на весь срок','Банк часто требует КАСКО каждый год — это может быть +5–10% стоимости машины ежегодно.'],
+  ['📄','Машина в залоге','Техпаспорт могут оставить у банка, продать авто без согласия банка нельзя.'],
+ ],
+ business:[
+  ['🏭','Залог и поручительство','Часто требуют залог имущества и личное поручительство владельца — отвечаете своим имуществом.'],
+  ['📊','Отчётность перед банком','Банк может требовать регулярные отчёты и запрещать новые кредиты без согласия.'],
+ ],
+};
+
+let LAST=[], LASTU=null;
+function openBank(i){
+  const r=LAST[i], b=r.b, u=LASTU, n=u.term, loan=u.loan;
+  const total=r.pay*n, over=total-loan;
+  const st=r.no.length?['b-bad','Не подходит']:r.warn.length?['b-warn','Возможно']:['b-ok','Высокий шанс'];
+  const need=(v,f)=>v==null?'<span class="q">уточняйте</span>':f(v);
+  const kv=[
+    ['Сумма', b.min==null&&b.max==null?'<span class="q">уточняйте</span>':(b.min?'от '+short(b.min)+' с ':'')+(b.max?'до '+short(b.max)+' с':'')],
+    ['Срок', b.tMin==null&&b.tMax==null?'<span class="q">уточняйте</span>':(b.tMin?'от '+b.tMin+' мес ':'')+(b.tMax?'до '+yrs(b.tMax):'')],
+    ['Возраст', b.ageMin==null&&b.ageMax==null?'<span class="q">уточняйте</span>':(b.ageMin||'?')+'–'+(b.ageMax||'?')+' лет'],
+  ];
+  if('down' in b) kv.push(['Первоначальный взнос', need(b.down,v=>'от '+v+'%')]);
+  if(b.work) kv.push(['Стаж','от '+b.work+' мес']);
+  if(b.biz) kv.push(['Бизнесу','от '+b.biz+' мес']);
+  if(b.female) kv.push(['Для кого','только женщины']);
+
+  // график платежей
+  let bal=loan, rows='';
+  const i_=b.rate/1200;
+  for(let m=1;m<=n;m++){
+    const int=bal*i_, prin=r.pay-int; bal=Math.max(0,bal-prin);
+    if(m<=12||m===n) rows+=`<tr><td>${m}</td><td>${som(r.pay)}</td><td>${som(prin)}</td><td>${som(int)}</td><td>${som(bal)}</td></tr>`;
+    if(m===12&&n>13) rows+='<tr><td colspan="5" style="text-align:center;color:var(--muted)">…</td></tr>';
+  }
+  const trap=(t,hot)=>`<div class="trap ${hot?'hot':''}"><div class="i">${t[0]}</div><div><b>${t[1]}</b><span>${t[2]}</span></div></div>`;
+  const own=(b.traps||[]).map(t=>trap(['⚠',t[0],t[1]],t[2]));
+  const gen=[...CHECK.all,...(CHECK[type]||[])].map(t=>trap(t));
+
+  $('modal').innerHTML=`<button class="x" onclick="closeBank()">✕</button>
+   <div class="m-head"><div class="av" style="background:${b.c}">${ini(b.bank)}</div><div><h2>${b.bank}</h2><div class="prod">${b.prod}</div></div></div>
+   <span class="badge ${st[0]}">${st[1]}</span>
+   ${r.no.length?`<div class="chips" style="margin-bottom:12px">${r.no.map(t=>`<span class="chip no">✕ ${t}</span>`).join('')}</div>`:''}
+   <div class="nums">
+    <div class="num"><small>Кредит</small><b>${som(loan)}</b></div>
+    <div class="num"><small>Ставка</small><b>от ${String(b.rate).replace('.',',')}%</b></div>
+    <div class="num ${b.eff?'red':''}"><small>Реальная (ЭПС)</small><b>${b.eff||'—'}</b></div>
+    <div class="num"><small>Платёж / мес</small><b>${som(r.pay)}</b></div>
+    <div class="num red"><small>Переплата</small><b>${som(over)}</b></div>
+    <div class="num"><small>Всего отдадите</small><b>${som(total)}</b></div>
+   </div>
+   <div class="disc" style="margin-top:-8px">Расчёт по минимальной ставке, аннуитетный платёж, срок ${yrs(n)} С комиссиями и страховками переплата будет больше${b.eff?' — ориентируйтесь на ЭПС':''}.</div>
+   ${own.length?`<h3>🚩 Подводные камни этого банка</h3>${own.join('')}`:''}
+   <h3>Требования</h3>${kv.map(k=>`<div class="kv"><span>${k[0]}</span><span>${k[1]}</span></div>`).join('')}
+   <h3>📋 Что проверить в договоре перед подписью</h3>${gen.join('')}
+   <h3>График платежей</h3>
+   <details><summary>Показать график</summary><table class="sch"><tr><th>Мес</th><th>Платёж</th><th>Долг</th><th>Проценты</th><th>Остаток</th></tr>${rows}</table></details>
+   <a class="go" href="${b.url}" target="_blank" rel="noopener">Открыть условия банка ↗</a>
+   <div class="disc">Это не текст настоящего договора. Пункты «🚩» — из открытых источников о продукте; список «📋» — типичные условия кредитов, у конкретного банка их может не быть. Попросите в банке проект договора и график платежей и сверьте по этому списку.</div>`;
+  $('ov').classList.add('open'); document.body.style.overflow='hidden';
+}
+function closeBank(){$('ov').classList.remove('open');document.body.style.overflow=''}
+$('ov').onclick=e=>{if(e.target.id==='ov')closeBank()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBank()});
+$('list').onclick=e=>{if(e.target.closest('a'))return;const c=e.target.closest('.bank');if(c)openBank(+c.dataset.i)};
 
 const RANGES={consumer:[50000,3000000,500000,3,60,36],mortgage:[500000,15000000,4000000,12,240,120],auto:[300000,10000000,1500000,6,60,36],business:[100000,20000000,1000000,3,60,24]};
 function setType(t){
